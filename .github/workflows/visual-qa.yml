@@ -24,11 +24,11 @@ jobs:
   visual-qa:
     needs: impact
     if: ${{ contains(fromJSON(needs.impact.outputs.gates), 'visual-qa') }}
-    uses: EagleFox31/appfactory-project-automation/.github/workflows/reusable-visual-qa.yml@01baea249aa271bab751a819aad255d9a101ad43
+    uses: EagleFox31/appfactory-project-automation/.github/workflows/reusable-visual-qa.yml@52e1862a20642857bc6e51a2d4ed499fa13b99e3
     permissions:
       contents: read
     with:
-      appfactory_ref: 01baea249aa271bab751a819aad255d9a101ad43
+      appfactory_ref: 52e1862a20642857bc6e51a2d4ed499fa13b99e3
       config_path: .github/appfactory-visual-qa.json
       checkout_ref: ${{ github.event.pull_request.head.sha || github.sha }}
       install_command: npm install --ignore-scripts --no-audit --no-fund
