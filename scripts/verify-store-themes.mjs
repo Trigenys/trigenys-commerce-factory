@@ -65,6 +65,27 @@ try {
   const page = await browser.newPage({ locale: "fr-FR", reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+
+  // Critical gallery shell must remain usable even while the preview module
+  // is unavailable; the home-only image must not receive a preload here.
+  await page.setViewportSize({ width: 390, height: 844 });
+  let releasePreview;
+  const previewBlocked = new Promise(resolve => { releasePreview = resolve; });
+  const previewPattern = "**/src/themes/ThemeGalleryWorkspace.tsx*";
+  await page.route(previewPattern, async route => { await previewBlocked; await route.continue(); });
+  try {
+    await page.goto(base + "/themes/beauty-ecrin", { waitUntil: "domcontentloaded" });
+    await page.locator(".theme-gallery-intro h1").waitFor();
+    assert.match(await page.locator(".theme-gallery-intro h1").innerText(), new RegExp("^" + storeThemeIds.length + " "));
+    assert.equal(await page.locator(".theme-gallery-create").getAttribute("href"), "/app");
+    assert.equal(await page.locator('link[rel="preload"][as="image"][href*="fashion-960.avif"]').count(), 0);
+    assert.equal(await page.locator(".theme-gallery-workspace").count(), 0);
+  } finally { releasePreview(); }
+  await page.locator(".theme-gallery-workspace").waitFor();
+  await page.unroute(previewPattern);
+  await page.goto(base, { waitUntil: "domcontentloaded" });
+  assert.equal(await page.locator('link[rel="preload"][as="image"][href*="fashion-960.avif"]').count(), 1, "Home retains its critical image preload");
+
   await page.route("**/v1/public/stores/theme-test", (route) => route.fulfill({ json: { store: { ...store, theme, themeSettings }, products: empty ? [] : single ? products.slice(0, 1) : products } }));
   await page.route("**/v1/public/events", (route) => route.fulfill({ status: 202, json: {} }));
   await page.route("**/v1/public/stores/theme-test/products/sac-signature/whatsapp", (route) => {
