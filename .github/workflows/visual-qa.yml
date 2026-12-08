@@ -30,7 +30,8 @@ jobs:
     with:
       appfactory_ref: 52e1862a20642857bc6e51a2d4ed499fa13b99e3
       config_path: .github/appfactory-visual-qa.json
-      checkout_ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      # Match the immutable event revision used by CI and impact analysis.
+      checkout_ref: ${{ github.sha }}
       install_command: npm install --ignore-scripts --no-audit --no-fund
       build_command: npm run build
       start_command: npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
