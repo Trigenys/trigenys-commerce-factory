@@ -26,6 +26,8 @@
 
 **Concrete scenario:** A merchant creates a shop, saves and publishes products, and shares the catalog. A buyer inspects variants, keeps a cart and submits an order request; agreement and payment remain with the merchant. A lead, request or WhatsApp click is **not** proof of a sale.
 
+The documented journeys distinguish order requests from confirmed transactions.
+
 ## Merchant and buyer journeys
 
 - **Buyer:** discover a published store, inspect variants, keep a cart, send a request and revisit a private tracking page without registering.
