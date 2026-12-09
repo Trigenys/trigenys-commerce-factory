@@ -7,6 +7,7 @@ import { merchantAppHref } from "./merchant-navigation";
 import "./styles.css";
 import "./brand/brand.css";
 
+// Route-level lazy loading keeps distinct journeys in separate bundles.
 // The landing and theme-library introduction paint with the entry bundle.
 // Merchant and storefront features are downloaded on their own routes.
 const PublicPages = lazy(() => import("./pages/PublicPages"));
