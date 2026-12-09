@@ -2,7 +2,7 @@ name: Commerce Factory rendered visual QA
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, research/finops-commerce-diverged-base]
   push:
     branches: [main]
 
